@@ -1,0 +1,81 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #121418;
+  background-image: radial-gradient(circle at 50% 0%, #1d222c 0%, #121418 65%);
+  color: #f3f4f6;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* High-contrast amber pill for dynamic calculated component counts */
+.jit-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  font-weight: 800;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.94em;
+  line-height: 1.35;
+  margin: 0 0.1rem;
+  vertical-align: baseline;
+}
+
+/* Pilot Blue & Co-Pilot Orange inline pills */
+.pilot-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  font-weight: 800;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.45rem;
+  font-size: 0.92em;
+}
+.copilot-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(251, 146, 60, 0.16);
+  color: #fdba74;
+  border: 1px solid rgba(251, 146, 60, 0.5);
+  font-weight: 800;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.45rem;
+  font-size: 0.92em;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

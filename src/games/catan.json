@@ -1,0 +1,159 @@
+{
+  "id": "catan",
+  "name": "Catan",
+  "subtitle": "Harvest resources, negotiate trades, and settle the island",
+  "icon": "🌾",
+  "playtime": "60-90 min",
+  "minPlayers": 3,
+  "maxPlayers": 4,
+  "isCoop": false,
+  "resources": {
+    "manualUrl": "https://www.catan.com/sites/default/files/2021-06/catan_base_rules_2020_200707.pdf",
+    "manualLabel": "Official CATAN Rulebook & Almanac (PDF)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=oiQ6SgBzfqY",
+    "youtubeLabel": "Watch It Played — How to Play Catan"
+  },
+  "roles": [],
+  "options": [
+    {
+      "id": "variableMap",
+      "label": "Variable Map Setup",
+      "description": "Randomize terrain hexes and number tokens instead of the fixed beginner layout",
+      "defaultEnabled": false
+    },
+    {
+      "id": "friendlyRobber",
+      "label": "Friendly Robber",
+      "description": "Cannot place the Robber to block or steal from players who only have 2 Victory Points",
+      "defaultEnabled": false
+    }
+  ],
+  "northStar": {
+    "premise": "You are settlers charting the island of Catan, harvesting brick, lumber, wool, grain, and ore to expand your settlements and cities.",
+    "winCondition": "Be the first player to reach 10 Victory Points on your turn (Settlement = 1 VP, City = 2 VP, plus special bonuses).",
+    "coreTension": "No one produces every resource they need—negotiate smart trades without handing your rival the winning point."
+  },
+  "dynamicVars": {
+    "snakeOrder": {
+      "label": "Snake-Draft Order",
+      "byPlayerCount": {
+        "3": "1 → 2 → 3 → 3 → 2 → 1",
+        "4": "1 → 2 → 3 → 4 → 4 → 3 → 2 → 1"
+      }
+    }
+  },
+  "setupSteps": [
+    {
+      "title": "Build the Island Board",
+      "instruction": "Assemble the 6 sea frame pieces and place all 19 terrain hexes inside. Place the Robber on the Desert hex and sort the 5 Resource Decks.",
+      "note": "Never place red numbers (6 and 8) adjacent to each other on a Variable Map.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Snake-Draft Starting Settlements",
+      "instruction": "Place 2 Settlements + 2 Roads each in snake order: {{snakeOrder}}. Collect 1 starting resource for EACH hex touching your 2nd Settlement ONLY!",
+      "note": "Distance Rule: Every settlement must be at least 2 road edges away from any other settlement.",
+      "playerCounts": [],
+      "requireOption": ""
+    }
+  ],
+  "specialTrack": null,
+  "phases": [
+    {
+      "name": "Roll & Resource Production",
+      "summary": "Active player rolls 2d6. ALL players bordering matching hexes collect 1 resource per Settlement and 2 per City.",
+      "round1Tip": "Skip any hex currently blocked by the Robber. If a 7 is rolled, no one produces—resolve the Robber immediately!",
+      "actions": [
+        {
+          "name": "Roll 2d6 (2–6 or 8–12)",
+          "summary": "Everyone bordering matching numbered hexes collects resources.",
+          "details": "If a resource deck runs out and cannot pay everyone, nobody gets that resource on this roll (unless only 1 player is owed it)."
+        },
+        {
+          "name": "Rolled a 7? Resolve the Robber!",
+          "summary": "Discard >7 cards (half rounded down), move Robber, steal 1 random card.",
+          "details": "Tap 'Rolling a 7' in the Triggers panel for full step-by-step resolution."
+        }
+      ],
+      "gotchaGate": [
+        "Did everyone (not just the roller) collect resources?",
+        "Did you skip any hex blocked by the Robber?"
+      ]
+    },
+    {
+      "name": "Trade (Domestic & Maritime)",
+      "summary": "Active player may negotiate trades with other players or trade with the bank (4:1, or 3:1 / 2:1 at Harbors).",
+      "round1Tip": "Two non-active players cannot trade directly with each other.",
+      "actions": [
+        {
+          "name": "Domestic & Maritime Trade",
+          "summary": "Propose any resource swap with players, or use 4:1 bank / Harbor ports.",
+          "details": "You may trade and build in any interleaved order on your turn."
+        }
+      ],
+      "gotchaGate": [
+        "Remember: You can't give away cards for free (must exchange at least 1 card each way)."
+      ]
+    },
+    {
+      "name": "Build / Buy Dev Card",
+      "summary": "Spend resources to build Roads, Settlements, Cities, or buy Development Cards. You may also play 1 Dev Card on your turn.",
+      "round1Tip": "Road: 1B 1L • Settlement: 1B 1L 1W 1G • City: 2G 3O • Dev Card: 1W 1G 1O.",
+      "actions": [
+        {
+          "name": "Build Structures or Buy Dev Card",
+          "summary": "Respect the Distance Rule for Settlements. Cities upgrade an existing Settlement.",
+          "details": "You cannot play a Development Card on the exact same turn you bought it (except Victory Point cards if they win you the game immediately!)."
+        }
+      ],
+      "gotchaGate": [
+        "Did the active player hit 10 VP (including hidden VP cards)? They win IMMEDIATELY!",
+        "Check Longest Road (5+) and Largest Army (3+ Knights)."
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "title": "Rolling a 7 (Robber)",
+      "tag": "Rule",
+      "content": "1. Anyone with MORE than 7 resource cards discards half (rounded down).\n2. Active player moves the Robber to a different hex.\n3. Active player steals 1 random card from 1 player bordering that hex. (Friendly Robber: skip players with only 2 VP.)"
+    },
+    {
+      "title": "Longest Road (5+)",
+      "tag": "Award",
+      "content": "First player to build 5+ continuous connected roads claims Longest Road (+2 VP). Another player must strictly beat your length to steal it. An opponent's settlement built in the middle of your road breaks it!"
+    },
+    {
+      "title": "Largest Army (3 Knights)",
+      "tag": "Award",
+      "content": "First player to play 3 Knight cards claims Largest Army (+2 VP). Another player must strictly beat your count to steal it."
+    },
+    {
+      "title": "Playing Dev Cards",
+      "tag": "Timing",
+      "content": "You may play at most ONE Development Card per turn (even before rolling dice), and NEVER on the same turn you bought it—unless it's a Victory Point card that brings you to 10 VP!"
+    }
+  ],
+  "endGame": {
+    "triggerCondition": "Ends IMMEDIATELY when the active player reaches 10+ Victory Points on their own turn.",
+    "checklist": [
+      {
+        "label": "Settlements",
+        "detail": "1 VP per Settlement on the board."
+      },
+      {
+        "label": "Cities",
+        "detail": "2 VP per City on the board."
+      },
+      {
+        "label": "Longest Road & Largest Army",
+        "detail": "+2 VP for each special bonus card held."
+      },
+      {
+        "label": "Hidden Victory Point Dev Cards",
+        "detail": "Reveal VP cards from hand (+1 VP each) to confirm 10+ VP."
+      }
+    ]
+  }
+}

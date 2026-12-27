@@ -1,0 +1,144 @@
+{
+  "id": "splendor",
+  "name": "Splendor",
+  "subtitle": "Collect gems, buy permanent discounts, attract Nobles",
+  "icon": "💎",
+  "playtime": "30 min",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "isCoop": false,
+  "resources": {
+    "manualUrl": "https://bghub.org/r/splendor.pdf",
+    "manualLabel": "Official Space Cowboys Rulebook (PDF)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=rue8-jvbc9I",
+    "youtubeLabel": "Watch It Played — How to Play Splendor"
+  },
+  "roles": [],
+  "options": [],
+  "northStar": {
+    "premise": "You are Renaissance gem merchants acquiring mines and artisans to build the most prestigious jewelry empire.",
+    "winCondition": "Trigger the final round by reaching 15+ Prestige Points. Finish the round so everyone gets equal turns—highest score wins.",
+    "coreTension": "Early cards give permanent gem discounts forever. Spend too long building your engine and a rival will race straight to 15 points."
+  },
+  "dynamicVars": {
+    "gemsPerColor": {
+      "label": "Gems per Color",
+      "byPlayerCount": {
+        "2": "4 tokens each",
+        "3": "5 tokens each",
+        "4": "7 tokens each"
+      }
+    },
+    "noblesCount": {
+      "label": "Noble Tiles",
+      "byPlayerCount": {
+        "2": "3 Noble tiles",
+        "3": "4 Noble tiles",
+        "4": "5 Noble tiles"
+      }
+    }
+  },
+  "setupSteps": [
+    {
+      "title": "Prepare the Gem Bank",
+      "instruction": "Place {{gemsPerColor}} of EACH of the 5 gem colors in the bank (return extras to box). Always place all 5 Gold (Wild) tokens in the bank.",
+      "note": "Gold tokens are never reduced for lower player counts.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Deal Market & Nobles",
+      "instruction": "Shuffle Tier 1, Tier 2, and Tier 3 decks and reveal 4 face-up cards per tier. Reveal {{noblesCount}} face-up at the top of the table.",
+      "note": "Youngest player goes first!",
+      "playerCounts": [],
+      "requireOption": ""
+    }
+  ],
+  "specialTrack": null,
+  "phases": [
+    {
+      "name": "Take 1 Action",
+      "summary": "Choose exactly ONE of the 4 legal actions on your turn.",
+      "round1Tip": "Permanent card bonuses are NEVER spent—they reduce the cost of every future card you buy!",
+      "actions": [
+        {
+          "name": "Take 3 Different Gems (or 2 of the SAME)",
+          "summary": "Take 1 each of 3 different colors, OR take 2 of 1 color (ONLY if 4+ remain in that stack).",
+          "details": "You can never take Gold tokens with this action."
+        },
+        {
+          "name": "Reserve 1 Card + Take 1 Gold",
+          "summary": "Take 1 market card (or top of a deck) into your hand (max 3 reserved) and take 1 Gold Wild token.",
+          "details": "Immediately refill the empty market slot. Gold acts as any 1 color when buying."
+        },
+        {
+          "name": "Buy 1 Development Card",
+          "summary": "Pay cost using your permanent card bonuses + gem tokens (Gold is wild), then refill the market slot.",
+          "details": "You may buy from the face-up market OR from your own reserved hand."
+        }
+      ],
+      "gotchaGate": [
+        "Did you immediately refill any empty market card slot?"
+      ]
+    },
+    {
+      "name": "Token Limit & Noble Visit",
+      "summary": "Discard down to 10 tokens if over, and claim 1 qualifying Noble if your permanent card bonuses match.",
+      "round1Tip": "Nobles only check your permanent card bonuses—gem tokens do NOT count!",
+      "actions": [
+        {
+          "name": "1. Max 10 Gem Tokens",
+          "summary": "If holding more than 10 tokens (including Gold), return tokens of your choice down to 10.",
+          "details": "Keep your tokens visible on the table."
+        },
+        {
+          "name": "2. Noble Visit (+3 Prestige)",
+          "summary": "Automatically claim 1 Noble tile whose requirements match your permanent card bonuses.",
+          "details": "Maximum 1 Noble visit per turn."
+        }
+      ],
+      "gotchaGate": [
+        "Did anyone hit 15+ Prestige Points? Finish the current round so all players have equal turns, then score!"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "title": "10-Token Limit",
+      "tag": "Rule",
+      "content": "At the end of your turn, you may hold at most 10 gem tokens total (Gold counts toward the 10). Return excess tokens of your choice to the bank."
+    },
+    {
+      "title": "Reserving from top of deck",
+      "tag": "Rule",
+      "content": "You may reserve the top face-down card of any tier (1, 2, or 3) instead of a face-up card. Keep it secret in your hand (max 3 reserved total) and take 1 Gold token if available."
+    },
+    {
+      "title": "Multiple Nobles eligible",
+      "tag": "Exception",
+      "content": "If you qualify for 2 or more Nobles on the same turn, you may only take ONE (your choice). You can claim the other on a future turn if it's still available."
+    },
+    {
+      "title": "15 Prestige Points Trigger",
+      "tag": "End Game",
+      "content": "The moment any player reaches 15+ Prestige Points, finish the current round so every player has taken the exact same number of turns. Highest Prestige wins (tie-breaker: fewest purchased Development Cards)."
+    }
+  ],
+  "endGame": {
+    "triggerCondition": "Triggered at 15+ Prestige Points. Finish the current round so everyone gets equal turns.",
+    "checklist": [
+      {
+        "label": "Development Cards",
+        "detail": "Sum Prestige Points (top-left) on all purchased cards (reserved cards don't count)."
+      },
+      {
+        "label": "Noble Tiles",
+        "detail": "Add +3 Prestige Points per Noble tile."
+      },
+      {
+        "label": "Tie-Breaker",
+        "detail": "Fewest purchased Development Cards wins ties!"
+      }
+    ]
+  }
+}

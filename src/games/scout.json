@@ -1,0 +1,191 @@
+{
+  "id": "scout",
+  "name": "SCOUT",
+  "subtitle": "Build the strongest circus show without ever reordering your hand",
+  "icon": "🎪",
+  "playtime": "15-20 min",
+  "minPlayers": 2,
+  "maxPlayers": 5,
+  "isCoop": false,
+  "resources": {
+    "manualUrl": "https://www.hras.cz/user/related_files/new_edition_scout_rules_eng.pdf",
+    "manualLabel": "Official Oink Games SCOUT Rulebook (PDF)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=Ymb0YsMzP2M",
+    "youtubeLabel": "Boardgaimz — How to Play SCOUT"
+  },
+  "roles": [],
+  "options": [],
+  "northStar": {
+    "premise": "You are rival circus directors assembling the ultimate show by playing adjacent cards from your hand—without EVER reordering the cards you were dealt.",
+    "winCondition": "Play {{totalRounds}} total (1 per player). Score +1 VP per beaten card you capture and +1 VP per chip earned, minus 1 VP for cards left in hand. Highest total VP wins!",
+    "coreTension": "You can't sort your hand! Either play adjacent sets right now, or Scout an opponent's end card to slot it anywhere into your hand and build a monster combo."
+  },
+  "dynamicVars": {
+    "removedCards": {
+      "label": "Deck Adjustment",
+      "byPlayerCount": {
+        "2": "Remove the 9/10 card (44 cards remain)",
+        "3": "Remove all 9 cards with a 10 (36 cards remain)",
+        "4": "Remove the 9/10 card (44 cards remain)",
+        "5": "Use all 45 cards (remove 0)"
+      }
+    },
+    "handSize": {
+      "label": "Starting Hand",
+      "byPlayerCount": {
+        "2": "11 cards each (set the other 22 aside for Round 2)",
+        "3": "12 cards each",
+        "4": "11 cards each",
+        "5": "9 cards each"
+      }
+    },
+    "playerTokens": {
+      "label": "Player Tokens",
+      "byPlayerCount": {
+        "2": "3 Scout tokens each (no Scout & Show token)",
+        "3": "1 Scout & Show token each",
+        "4": "1 Scout & Show token each",
+        "5": "1 Scout & Show token each"
+      }
+    },
+    "totalRounds": {
+      "label": "Total Rounds",
+      "byPlayerCount": {
+        "2": "2 rounds",
+        "3": "3 rounds",
+        "4": "4 rounds",
+        "5": "5 rounds"
+      }
+    }
+  },
+  "setupSteps": [
+    {
+      "title": "Prepare the Deck for {{players}} Players",
+      "instruction": "{{removedCards}}. Shuffle thoroughly—including rotating half the deck 180° mid-shuffle so top and bottom numbers randomize.",
+      "note": "Never skip the 180° half-deck rotation or numbers will skew.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Deal Hands — ZERO-REORDER RULE!",
+      "instruction": "Deal {{handSize}}. Pick up your cards in the exact order dealt—NEVER reorder or sort your hand!",
+      "note": "One-Time Full-Hand Flip: Before Turn 1 starts, you may flip your ENTIRE hand upside-down as one unit to use the bottom numbers instead. Once play begins, orientation is locked.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "2-Player Duel Tokens & Round 2 Cards",
+      "instruction": "Hand out {{playerTokens}} and set the remaining 22 cards aside, face-down: they are the hands for Round 2. Place VP chips in the center.",
+      "note": "In 2-player, you do NOT use the Scout & Show token—each Scout token grants an immediate extra turn!",
+      "playerCounts": [
+        2
+      ],
+      "requireOption": ""
+    },
+    {
+      "title": "3–5 Player Tokens & Start Player",
+      "instruction": "Hand out {{playerTokens}} (active side up) and place VP chips in the center. Whoever holds the 1/2 card (either side up) starts Round 1!",
+      "note": "In later rounds, simply pass the Start Player marker clockwise.",
+      "playerCounts": [
+        3,
+        4,
+        5
+      ],
+      "requireOption": ""
+    }
+  ],
+  "specialTrack": null,
+  "phases": [
+    {
+      "name": "Active Turn",
+      "summary": "Beat the active set on the table with a stronger adjacent set from your hand (SHOW), or take an end card from the table (SCOUT).",
+      "round1Tip": "On the very first turn of a round (empty table), the Start Player MUST Show any valid set (a single card, a match, or a consecutive run of adjacent cards).",
+      "actions": [
+        {
+          "name": "SHOW — Beat the Active Set",
+          "summary": "Play 1+ physically adjacent cards from your hand forming a stronger set than the table, then collect all beaten cards face-down (+1 VP each).",
+          "details": "SET STRENGTH HIERARCHY (strict order):\n1. MORE CARDS always beats fewer (e.g., 1-2 beats single 10; 1-2-3 beats 9-9).\n2. SAME COUNT: MATCHES (identical numbers, e.g., 2-2) beat RUNS (consecutive ascending or descending, e.g., 8-9 or 9-8).\n3. SAME COUNT & TYPE: HIGHER VALUE wins (e.g., 5-6 beats 4-5). Ties do NOT beat!\n\nPlace beaten table cards face-down in front of you (+1 VP each at round end)."
+        },
+        {
+          "name": "SCOUT — Take an End Card",
+          "summary": "Take the leftmost OR rightmost card of the active set (never the middle). Slot it ANYWHERE in your hand, oriented EITHER way up.",
+          "details": "3–5 Players: The owner of the active set immediately takes 1 VP chip from the supply. Your turn ends.\n\n2-Player Duel: Discard 1 of your 3 Scout tokens (opponent gets NO VP chip) and IMMEDIATELY take another turn! (Cannot Scout if you have 0 Scout tokens left.)"
+        },
+        {
+          "name": "SCOUT & SHOW (3–5 Players, Once Per Round)",
+          "summary": "Flip your Scout & Show token face-down to Scout a card and IMMEDIATELY Show on the exact same turn.",
+          "details": "Give the active set owner 1 VP chip as normal, insert the Scouted card anywhere in your hand (either side up), then immediately play a stronger Show to beat the remaining active set!"
+        }
+      ],
+      "gotchaGate": [
+        "Did someone just play their LAST card (empty hand)? → End the round immediately!",
+        "Did play return unbroken to the active set owner (everyone else Scouted)? → End the round immediately (Defensive Win)!"
+      ]
+    },
+    {
+      "name": "Round End Scoring",
+      "summary": "Tally captured cards, VP chips, and remaining hand penalties—don't forget the Defensive Win Exception!",
+      "round1Tip": "Keep your VP chips across rounds so you have a running score across all {{totalRounds}}.",
+      "actions": [
+        {
+          "name": "1. Positive Points (+1 VP each)",
+          "summary": "Score +1 VP for every face-down captured card in front of you plus all VP chips earned this round.",
+          "details": "Leave your active set on the table—it does not count as captured cards."
+        },
+        {
+          "name": "2. Remaining Hand Penalty (-1 VP each)",
+          "summary": "Lose 1 VP per card left in your hand—UNLESS you triggered a Defensive Win!",
+          "details": "DEFENSIVE WIN EXCEPTION: If the round ended because nobody beat your active set and play returned to you, you suffer ZERO (-0) penalty for cards still in your hand!"
+        },
+        {
+          "name": "3. Prep Next Round",
+          "summary": "Pass Start Player clockwise, reset tokens, reshuffle (rotating half the deck 180°), deal, and allow the One-Time Full-Hand Flip.",
+          "details": "After completing {{totalRounds}}, head to the End Game tab to declare the winner."
+        }
+      ],
+      "gotchaGate": [
+        "Did you apply the Defensive Win Exception (0 hand penalty for the unbeaten set owner)?",
+        "Did you rotate half the deck 180° while shuffling for the next round?"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "title": "Defensive Win Exception",
+      "tag": "Exception",
+      "content": "If every other player Scouts (nobody beats your active set) and the turn returns to you, the round ends IMMEDIATELY. The owner of that unbeaten active set suffers ZERO (-0) penalty for cards remaining in their hand! All other players still lose -1 VP per card in hand."
+    },
+    {
+      "title": "Can I tie the active set?",
+      "tag": "Rule",
+      "content": "NO. Ties never beat the active set (e.g., 4-5 cannot beat 4-5, and 7-7 cannot beat 7-7). Your Show must strictly beat the table using: More Cards > Matches over Runs > Higher Value."
+    },
+    {
+      "title": "2-Player Token Exhaustion",
+      "tag": "2P Rule",
+      "content": "In a 2-player duel, you have 3 Scout tokens per round. When you Scout, you discard 1 token and immediately take another turn. If you have 0 Scout tokens left and CANNOT beat the active set with a Show, the round ends immediately and your opponent gets the Defensive Win (0 hand penalty)!"
+    },
+    {
+      "title": "Someone Scouts the last card on table",
+      "tag": "Timing",
+      "content": "If the active set only had 1 card and someone Scouts it, the table is now empty. In 3–5p, the owner still gets 1 VP chip and the next player may Show ANY valid set. In 2p, the player who Scouted immediately takes another turn and can Show anything!"
+    }
+  ],
+  "endGame": {
+    "triggerCondition": "The game ends after completing {{totalRounds}} (1 round per player).",
+    "checklist": [
+      {
+        "label": "Sum All Rounds' Net VP",
+        "detail": "Combine captured cards (+1), VP chips (+1), and hand penalties (-1) across all rounds."
+      },
+      {
+        "label": "Verify Defensive Win Exceptions",
+        "detail": "Confirm unbeaten round winners took 0 hand penalty."
+      },
+      {
+        "label": "Highest Total VP Wins!",
+        "detail": "If tied for highest VP, tied players share the victory."
+      }
+    ]
+  }
+}

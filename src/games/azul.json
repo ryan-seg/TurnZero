@@ -1,0 +1,167 @@
+{
+  "id": "azul",
+  "name": "Azul",
+  "subtitle": "Draft colorful tiles to craft a royal Portuguese mosaic",
+  "icon": "🔷",
+  "playtime": "30-45 min",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "isCoop": false,
+  "resources": {
+    "manualUrl": "https://www.dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/azul-rulebook.pdf",
+    "manualLabel": "Official Azul Rulebook (PDF)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=193R2h2M3Yk",
+    "youtubeLabel": "Triple S Games — How to Play Azul"
+  },
+  "roles": [],
+  "options": [
+    {
+      "id": "greyBoard",
+      "label": "Grey Board Side (Advanced)",
+      "description": "Place any color in any column as long as no color repeats in a row or column",
+      "defaultEnabled": false
+    }
+  ],
+  "northStar": {
+    "premise": "You are tile-laying artisans competing to decorate the walls of the Royal Palace of Evora with stunning Portuguese azulejos.",
+    "winCondition": "Score the most points by chaining tiles together on your wall. The game ends after the round in which any player completes a horizontal row of 5 tiles.",
+    "coreTension": "Every time you draft tiles of one color, the leftovers spill into the center—setting up combos for opponents or forcing someone to take painful overflow penalties."
+  },
+  "dynamicVars": {
+    "factories": {
+      "label": "Factory Displays",
+      "byPlayerCount": {
+        "2": "5 Factory Displays",
+        "3": "7 Factory Displays",
+        "4": "9 Factory Displays"
+      }
+    },
+    "tilesPerRound": {
+      "label": "Tiles Drawn / Round",
+      "byPlayerCount": {
+        "2": "20 tiles",
+        "3": "28 tiles",
+        "4": "36 tiles"
+      }
+    }
+  },
+  "setupSteps": [
+    {
+      "title": "Set Up the Table Center",
+      "instruction": "Place {{factories}} in a circle in the middle of the table and put the '1' First-Player tile in the center. Put all 100 tiles in the cloth bag.",
+      "note": "Return any unused Factory Displays to the box.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Player Boards & First Refill",
+      "instruction": "Give each of the {{players}} players 1 Player Board and 1 black Scoring Cube on 0. Draw 4 random tiles onto each factory ({{tilesPerRound}} total).",
+      "note": "Whoever most recently visited Portugal goes first!",
+      "playerCounts": [],
+      "requireOption": ""
+    }
+  ],
+  "specialTrack": null,
+  "phases": [
+    {
+      "name": "Factory Offer",
+      "summary": "Draft ALL tiles of ONE color from either a single Factory Display OR the center of the table, then place them on one of your 5 Pattern Lines.",
+      "round1Tip": "Pattern Lines hold 1–5 tiles of ONE color only, and never a color already on that row of your Wall.",
+      "actions": [
+        {
+          "name": "Take from a Factory Display",
+          "summary": "Take ALL tiles of 1 color from any factory; push the remaining tiles into the center.",
+          "details": "You cannot leave any tiles of your chosen color behind on that factory."
+        },
+        {
+          "name": "Take from the Center",
+          "summary": "Take ALL tiles of 1 color from the center. First player to do so takes the '1' tile (-1 pt, goes first next round).",
+          "details": "Place the '1' tile in the leftmost empty slot of your Floor Line."
+        }
+      ],
+      "gotchaGate": [
+        "Are ALL Factory Displays and the center completely empty?",
+        "Did all overflow tiles drop onto the Floor Line?"
+      ]
+    },
+    {
+      "name": "Wall-Tiling",
+      "summary": "Score simultaneously top-to-bottom: move 1 tile from each COMPLETE Pattern Line onto your Wall, score adjacent chains, and subtract Floor Line penalties.",
+      "round1Tip": "Incomplete Pattern Lines stay on your board for next round!",
+      "actions": [
+        {
+          "name": "Move & Score Completed Rows",
+          "summary": "Slide the rightmost tile of each full row to your Wall and score immediately.",
+          "details": "Isolated tile = 1 pt. Connected horizontally OR vertically = count the unbroken line. Connected BOTH ways = count horizontal + vertical lines separately!"
+        },
+        {
+          "name": "Discard & Subtract Floor Line",
+          "summary": "Discard remaining tiles from completed rows to the box lid, then subtract Floor Line penalties (min score 0).",
+          "details": "Keep the '1' marker in front of whoever took it—they start next round."
+        }
+      ],
+      "gotchaGate": [
+        "Did ANY player complete a horizontal row of 5 tiles? → Go to End Game Scoring!"
+      ]
+    },
+    {
+      "name": "Preparing Next Round",
+      "summary": "Refill each of the {{factories}} with 4 fresh tiles ({{tilesPerRound}} total) and return the '1' tile to the center.",
+      "round1Tip": "If the bag empties mid-refill, dump all discarded tiles from the box lid back into the bag.",
+      "actions": [
+        {
+          "name": "Refill Factories",
+          "summary": "Draw 4 tiles per Factory Display and begin the next round with the '1' tile holder.",
+          "details": "If both bag and lid are empty, start the round with whatever tiles are on the factories."
+        }
+      ],
+      "gotchaGate": [
+        "Does every Factory Display have 4 tiles?",
+        "Is the '1' marker back in the center?"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "title": "Bag runs empty",
+      "tag": "Rule",
+      "content": "Immediately pour all discarded tiles from the box lid back into the cloth bag, shake, and continue drawing."
+    },
+    {
+      "title": "Floor Line overflow",
+      "tag": "Rule",
+      "content": "If your Floor Line is completely full (7 tiles), any extra broken tiles go straight to the box lid with no additional penalty."
+    },
+    {
+      "title": "First-Player tile ('1')",
+      "tag": "Timing",
+      "content": "The first player to draft from the center each round MUST take the '1' tile into their Floor Line (-1 pt) and becomes Start Player next round."
+    },
+    {
+      "title": "Taking from center",
+      "tag": "Rule",
+      "content": "You must take ALL tiles of your chosen color from the center—you cannot leave any of that color behind."
+    }
+  ],
+  "endGame": {
+    "triggerCondition": "Triggered after Wall-Tiling in any round where at least one player completes a horizontal row of 5 tiles.",
+    "checklist": [
+      {
+        "label": "Completed Horizontal Rows",
+        "detail": "+2 points for each full row of 5 tiles."
+      },
+      {
+        "label": "Completed Vertical Columns",
+        "detail": "+7 points for each full column of 5 tiles."
+      },
+      {
+        "label": "Completed Colors (All 5)",
+        "detail": "+10 points for each color with all 5 tiles placed on your Wall."
+      },
+      {
+        "label": "Tie-Breaker",
+        "detail": "Most completed horizontal rows wins ties."
+      }
+    ]
+  }
+}

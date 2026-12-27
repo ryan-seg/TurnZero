@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TurnZero — Just-In-Time Board Game Rules</title>
+  <meta name="description" content="Skip the rulebook lecture. Setup, turn-by-turn phases and edge-case answers for your board game, matched to your player count." />
+  <meta name="theme-color" content="#121418" />
+  <meta property="og:title" content="TurnZero — Just-In-Time Board Game Rules" />
+  <meta property="og:description" content="Setup, turn-by-turn phases and edge-case answers for your board game, matched to your player count." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body class="font-sans antialiased selection:bg-amberPill/30 selection:text-ivory">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+  <noscript><p style="padding:2rem;text-align:center">TurnZero needs JavaScript to run.</p></noscript>
+
+  <div id="toast-container" role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
+
+  <!-- Rule answers and confirmations -->
+  <dialog id="dialog" aria-labelledby="dialog-title" class="m-auto p-0 bg-card text-ivory w-[calc(100%-2rem)] max-w-lg rounded-2xl shadow-tactile border border-white/15 overflow-hidden"></dialog>
+
+  <!-- View / edit a game's JSON -->
+  <dialog id="json-modal" aria-labelledby="json-title" class="m-auto p-0 bg-card text-ivory w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] rounded-2xl shadow-tactile border border-white/15">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-borderSubtle bg-cardElevated">
+      <div>
+        <h3 id="json-title" class="text-base sm:text-lg font-extrabold text-ivory">Game guide JSON</h3>
+        <p class="text-xs text-muted mt-0.5">Edits are saved in this browser.</p>
+      </div>
+      <button data-act="closeDialogs" class="p-2 rounded-xl text-muted hover:text-ivory hover:bg-white/10 transition" aria-label="Close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col gap-3">
+      <div id="json-message" role="status" class="hidden text-xs font-semibold rounded-xl px-3 py-2 border"></div>
+      <textarea id="json-editor" aria-label="Game JSON" spellcheck="false" class="w-full h-72 sm:h-96 font-mono text-xs bg-[#0c0e12] text-emerald-300 p-4 rounded-xl border border-borderSubtle resize-none leading-relaxed"></textarea>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-borderSubtle bg-cardElevated">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button data-act="copyGameJson" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/15 text-ivory hover:bg-white/10 transition">Copy JSON</button>
+        <button data-act="downloadGameJson" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/15 text-ivory hover:bg-white/10 transition">Download .json</button>
+        <button id="json-reset" data-act="resetGameJson" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/15 text-muted hover:text-ivory hover:bg-white/10 transition">Restore Original</button>
+      </div>
+      <button data-act="applyGameJson" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emeraldWin text-slate-950 hover:bg-emerald-400 transition shadow-sm">Save Changes</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+{
+  "id": "sky-team",
+  "name": "Sky Team",
+  "subtitle": "Land an airliner at Montreal-Trudeau in total cockpit silence",
+  "icon": "✈️",
+  "playtime": "15-20 min",
+  "minPlayers": 2,
+  "maxPlayers": 2,
+  "isCoop": true,
+  "resources": {
+    "manualUrl": "https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st_rules01_en_06jun2023.pdf",
+    "manualLabel": "Official Scorpion Masqué Rulebook (PDF)",
+    "youtubeUrl": "https://www.youtube.com/watch?v=akX8WfuqUXo",
+    "youtubeLabel": "Before You Play — Official Sky Team Tutorial"
+  },
+  "roles": [
+    {
+      "name": "Pilot (Blue)",
+      "color": "pilot"
+    },
+    {
+      "name": "Co-Pilot (Orange)",
+      "color": "copilot"
+    }
+  ],
+  "options": [
+    {
+      "id": "kerosene",
+      "label": "Kerosene (Fuel) Module",
+      "description": "Start at 20 Fuel; place a die on Kerosene each round or lose 6 Fuel (run out and you lose)",
+      "defaultEnabled": false
+    },
+    {
+      "id": "strictSilence",
+      "label": "Strict Silence Banner",
+      "description": "Shows a prominent 'COMMUNICATION CUTOFF' warning during dice placement",
+      "defaultEnabled": true
+    }
+  ],
+  "northStar": {
+    "premise": "You are <<pilot:Pilot (Blue)>> and <<copilot:Co-Pilot (Orange)>> landing a commercial airliner at Montreal-Trudeau over 7 tense rounds (6,000 ft → 0 ft).",
+    "winCondition": "Reach the Airport space at 0 ft with zero planes in the way, all Gear & Flaps green, wings level (0°), and Engine sum ≤ your Brake marker.",
+    "coreTension": "Strategize freely BEFORE rolling—but the instant the dice hit the table behind your screens, TOTAL SILENCE begins until all 8 dice are placed."
+  },
+  "dynamicVars": {},
+  "setupSteps": [
+    {
+      "title": "Seat the Cockpit & Insert Tracks",
+      "instruction": "Seat <<pilot:Pilot>> on the Blue (left) side and <<copilot:Co-Pilot>> on the Orange (right) side. Slide the Montreal-Trudeau Approach Track (top-left) and Altitude Track starting at 6,000 ft (top-right). Place red Airplanes matching the icons on each Approach space.",
+      "note": "Pilot leads odd rounds (6k, 4k, 2k, 0 ft); Co-Pilot leads even rounds (5k, 3k, 1k).",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Calibrate Markers & Switches",
+      "instruction": "Set Axis dial level (0°). Place <<pilot:Blue Aero marker>> between 4–5, <<copilot:Orange Aero marker>> between 8–9, and red Brake marker left of 2. Flip all 3 Landing Gear and 4 Flaps switches to RED (OFF).",
+      "note": "All 7 switches must be GREEN before touchdown at 0 ft.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Coffee, Reroll, Screens & Dice",
+      "instruction": "Place 3 Coffee tokens in supply (cupholders empty) and 1 Reroll token on the cockpit Reroll space (for 6,000 ft). Give <<pilot:Pilot>> 4 Blue dice + Blue screen, and <<copilot:Co-Pilot>> 4 Orange dice + Orange screen.",
+      "note": "You'll gain a second Reroll token when descending to 2,000 ft.",
+      "playerCounts": [],
+      "requireOption": ""
+    },
+    {
+      "title": "Kerosene (Fuel) Module Setup",
+      "instruction": "Place the Kerosene Track beside the Control Panel and set the Fuel marker to 20. Each round, one die placed on the Kerosene space costs its value in Fuel. Place no die there and you lose 6!",
+      "note": "If you run out of Fuel at any point, including the final round, you lose.",
+      "playerCounts": [],
+      "requireOption": "kerosene"
+    }
+  ],
+  "specialTrack": {
+    "type": "altitude",
+    "rounds": [
+      {
+        "round": 1,
+        "altitude": "6,000 ft",
+        "firstPlayer": "pilot",
+        "rerollGain": true,
+        "label": "Cruise Descent"
+      },
+      {
+        "round": 2,
+        "altitude": "5,000 ft",
+        "firstPlayer": "copilot",
+        "rerollGain": false,
+        "label": "Approach Vector"
+      },
+      {
+        "round": 3,
+        "altitude": "4,000 ft",
+        "firstPlayer": "pilot",
+        "rerollGain": false,
+        "label": "Traffic Clearing"
+      },
+      {
+        "round": 4,
+        "altitude": "3,000 ft",
+        "firstPlayer": "copilot",
+        "rerollGain": false,
+        "label": "Mid Descent"
+      },
+      {
+        "round": 5,
+        "altitude": "2,000 ft",
+        "firstPlayer": "pilot",
+        "rerollGain": true,
+        "label": "Gear & Flaps Window"
+      },
+      {
+        "round": 6,
+        "altitude": "1,000 ft",
+        "firstPlayer": "copilot",
+        "rerollGain": false,
+        "label": "Final Approach"
+      },
+      {
+        "round": 7,
+        "altitude": "0 ft — FINAL LANDING",
+        "firstPlayer": "pilot",
+        "rerollGain": false,
+        "isFinal": true,
+        "label": "Touchdown & Braking"
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "Strategy Discussion",
+      "summary": "Talk freely now! Agree on this round's priorities: how many spaces to advance, which planes to clear, and whether to bank Coffee or flip switches.",
+      "round1Tip": "Good Round 1 goals: Clear nearby red Airplanes with Radio, start flipping Gear/Flaps, and keep Axis level!",
+      "actions": [
+        {
+          "name": "Agree on Flight Plan",
+          "summary": "Discuss speed (0, 1, or 2 spaces), traffic threats, and switch priorities before rolling.",
+          "details": "Check the Altitude bar above to see who places the first die this round."
+        }
+      ],
+      "gotchaGate": [
+        "Did you agree on how many spaces (0, 1, or 2) you want to advance this round?"
+      ]
+    },
+    {
+      "name": "Roll Behind Screens (Silence!)",
+      "summary": "Both players roll all 4 dice behind their screens. TOTAL SILENCE begins the instant dice hit the table!",
+      "round1Tip": "No words, no sighs, no pointing, no gestures until all 8 dice are placed.",
+      "silencePhase": true,
+      "actions": [
+        {
+          "name": "Roll 4 Dice & Enter Silence",
+          "summary": "Roll privately behind your screen and wait for the round's First Player to place Die #1.",
+          "details": "You may use a Reroll token before placing if either or both players want to reroll unplaced dice."
+        }
+      ],
+      "gotchaGate": [
+        "Are both players strictly silent now?"
+      ]
+    },
+    {
+      "name": "Alternate Dice Placement",
+      "summary": "Alternate placing 1 die at a time until all 8 dice are placed. You MUST fill both Axis and both Engines every round!",
+      "round1Tip": "Axis and Engines resolve the exact moment their SECOND die is placed—clear planes with Radio first if needed!",
+      "silencePhase": true,
+      "actions": [
+        {
+          "name": "MANDATORY: Axis (<<pilot:Blue>> + <<copilot:Orange>>)",
+          "summary": "Resolves when BOTH dice are placed. Tilt dial toward higher die by the difference.",
+          "details": "Example: Blue 5 vs Orange 3 tilts 2 notches toward Blue. Hitting a RED X (3 notches) = INSTANT CRASH! At 0 ft, wings must be perfectly level (0°)."
+        },
+        {
+          "name": "MANDATORY: Engines (<<pilot:Blue>> + <<copilot:Orange>>)",
+          "summary": "Resolves when BOTH dice are placed. Sum vs Aero markers moves plane 0, 1, or 2 spaces.",
+          "details": "Sum < Blue marker = 0 spaces; between Blue & Orange = 1 space; > Orange = 2 spaces.\nOn Round 7 (0 ft), Engines do NOT move you—compare Engine sum ≤ Red Brake marker to stop safely!"
+        },
+        {
+          "name": "OPTIONAL: Radio, Gear, Flaps, Brakes & Coffee",
+          "summary": "Radio clears planes at distance = die value. Gear (Blue, any order), Flaps (Orange, top-to-bottom), Brakes (Blue, 2→4→6), Coffee (White, any die).",
+          "details": "Landing Gear moves Blue Aero marker +1 right. Flaps move Orange Aero marker +1 right. Brakes move red Brake marker +1 right. Coffee adds 1 Coffee token to an empty cupholder (max 3)."
+        }
+      ],
+      "gotchaGate": [
+        "Are BOTH Axis and BOTH Engine slots filled?",
+        "Did you resolve Axis tilt and Engine movement immediately?"
+      ]
+    },
+    {
+      "name": "End of Round Descent",
+      "summary": "Talking allowed again! Slide Altitude Track down 1,000 ft, collect Reroll token at 2,000 ft, and retrieve your 4 dice.",
+      "round1Tip": "If you enabled Kerosene and nobody placed a die on the Kerosene space, lose 6 Fuel now!",
+      "actions": [
+        {
+          "name": "Descend 1,000 ft & Retrieve Dice",
+          "summary": "Advance Altitude Track 1 space, grab Reroll token if entering 2,000 ft, and take back your 4 dice.",
+          "details": "If you just finished Round 7 (0 ft) on the Airport space, open the End Game tab for your 5-Point Final Landing Check!"
+        }
+      ],
+      "gotchaGate": [
+        "If you reached 0 ft WITHOUT being on the Airport space, you crashed short of the runway!",
+        "If Kerosene Module is active, did you lose Fuel this round (the Kerosene die's value, or 6 if no die was placed)?"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "title": "Coffee Tokens (±1)",
+      "tag": "Token",
+      "content": "Spend 1 or more Coffee tokens from the cupholders when placing a die to adjust its value by +1 or -1 per token. You CANNOT wrap 1 ↔ 6."
+    },
+    {
+      "title": "Reroll Tokens",
+      "tag": "Token",
+      "content": "Before placing a die, discard a Reroll token from the cockpit space. Either or both players may immediately reroll any number of their unplaced dice behind their screens (still in silence!)."
+    },
+    {
+      "title": "Stalling / Overshooting Airport",
+      "tag": "Crash",
+      "content": "If Engine movement ever moves you past the Airport space, you overshoot and lose immediately. If you reach 0 ft before reaching the Airport space, you crash short of the runway!"
+    },
+    {
+      "title": "Axis Tilting Past Limit",
+      "tag": "Crash",
+      "content": "If the Axis dial ever tilts 3 notches onto a RED X space, the plane rolls over and crashes immediately."
+    },
+    {
+      "title": "Uncleared Planes",
+      "tag": "Crash",
+      "content": "Moving into or through a space with a red Airplane causes an instant mid-air collision. Clear planes ahead of you with Radio BEFORE the second Engine die is placed."
+    }
+  ],
+  "endGame": {
+    "triggerCondition": "Evaluated at Round 7 (0 ft) while positioned on the Montreal-Trudeau Airport space. ALL 5 conditions must be checked to win!",
+    "checklist": [
+      {
+        "label": "1. Axis Level at 0°",
+        "detail": "Wings are perfectly horizontal (both Axis dice matched on Final Round)."
+      },
+      {
+        "label": "2. All Flaps Deployed (4/4 GREEN)",
+        "detail": "All 4 Orange Flaps switches are flipped to GREEN."
+      },
+      {
+        "label": "3. All Landing Gear Deployed (3/3 GREEN)",
+        "detail": "All 3 Blue Landing Gear switches are flipped to GREEN."
+      },
+      {
+        "label": "4. Brakes > Engine Total (Engines ≤ Brakes)",
+        "detail": "Your Final Round Engine sum is less than or equal to your red Brake marker."
+      },
+      {
+        "label": "5. All Planes Cleared at Airport",
+        "detail": "Zero red Airplane tokens remain on the Airport space."
+      }
+    ]
+  }
+}
